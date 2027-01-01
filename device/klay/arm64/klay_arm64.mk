@@ -1,4 +1,4 @@
-# KLAY OS generic ARM64 system-image foundation.
+# NOIR OS generic ARM64 system-image foundation.
 # This builds a GSI-style system image, not complete phone firmware.
 # A target device must meet the GSI requirements and provide its own
 # compatible boot, vendor, kernel, firmware, and partition configuration.
@@ -13,9 +13,9 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/gsi_release.mk)
 
 PRODUCT_NAME := klay_arm64
 PRODUCT_DEVICE := generic_arm64
-PRODUCT_BRAND := KLAY
-PRODUCT_MODEL := KLAY OS ARM64 GSI
-PRODUCT_MANUFACTURER := KLAY
+PRODUCT_BRAND := NOIR
+PRODUCT_MODEL := NOIR OS ARM64 GSI
+PRODUCT_MANUFACTURER := NOIR
 
 # The first KLAY framework, SystemUI, Launcher3, and Settings overlays are
 # shared with the existing x86_64 development product.
@@ -25,7 +25,7 @@ PRODUCT_COPY_FILES += \
     device/klay/arm64/bootanimation/bootanimation.zip:system/media/bootanimation.zip
 
 PRODUCT_SYSTEM_PROPERTIES += \
-    ro.klay.os.name=KLAY_OS \
-    ro.klay.os.version=0.1-dev \
-    ro.klay.os.channel=development \
-    ro.klay.os.target=arm64-gsi
+    ro.noir.os.name=NOIR_OS \
+    ro.noir.os.version=0.1-dev \
+    ro.noir.os.channel=development \
+    ro.noir.os.target=arm64-gsi
