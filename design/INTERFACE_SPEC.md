@@ -68,3 +68,46 @@ This document is the implementation contract for the first KLAY OS interface pas
 4. Implement Launcher3 layout and app discovery.
 5. Refine Settings while preserving upstream functionality.
 6. Run accessibility, RTL, privacy, and regression checks.
+
+## 8. KLAY Live Island and call experience
+
+The KLAY Live Island is a native SystemUI feature inspired by the interaction model of modern live-activity islands. It must use original KLAY artwork, shapes, and motion rather than Apple's proprietary assets or a pixel-for-pixel reproduction.
+
+### Placement and states
+- Anchor the island to the display's actual cutout/inset geometry. On devices without a cutout, use a centered top status-area anchor with safe spacing; never reserve a fake hardware cutout.
+- Idle: compact black capsule integrated with the status area, without permanently obscuring status icons or accessibility content.
+- Incoming call: expand into a high-priority call surface showing caller identity (subject to lock-screen privacy), call type, and clearly separated Answer and Decline actions.
+- Active call, compact: show a call indicator and elapsed duration while the user is in another app.
+- Active call, expanded: show caller identity and duration, plus Mute, Speaker, Keypad, and End call controls. Keep controls at accessible touch sizes.
+- Call ended: show a brief ended state, then return to the compact idle state.
+- Other live activities (media playback, timer, navigation) may use the same container, but incoming and active calls take priority.
+
+### Interaction and platform integration
+- Implement this as a privileged/native SystemUI experience integrated with Android Telecom and the platform's call state; do not build a fake call screen or rely on notification text scraping.
+- Answer, decline, mute, audio-route, keypad, and hang-up actions must invoke the platform-supported Telecom/InCall APIs with the required system privileges.
+- Tapping the compact island opens the expanded activity. Tapping caller details returns to the in-call UI where supported.
+- Preserve emergency-call behavior, Bluetooth and wired audio routing, multi-SIM identity, call waiting, conference calls, carrier video-call states, and accessibility services.
+- Respect keyguard privacy: hide caller details and action availability according to lock-screen policy. Never expose private notification or call data over the secure lock screen.
+- Announce state changes through accessibility semantics; support TalkBack, RTL, font scaling, landscape, display cutouts, and large display sizes.
+
+### Motion and low-end performance
+- Use short scale/size/alpha transitions with no mandatory real-time blur, particles, or continuous animation.
+- Respect system animator scale and reduced-motion settings. Keep a static, fully usable state when animations are disabled.
+- Avoid waking the display or keeping a high-frequency timer active solely to animate the island. Update call duration at a low cadence and use platform lifecycle events.
+- The island must not create a permanent foreground service of its own; it should be hosted by SystemUI and follow SystemUI lifecycle.
+- Test memory, frame pacing, and power impact on low-memory devices before enabling optional live-activity types by default.
+
+### Verification gates
+- Unit/integration tests must cover incoming, answered, declined, active, muted, speaker, keypad, ended, call-waiting, multi-SIM, and lock-screen privacy states.
+- Validate with real Telecom callbacks and emulator/device telephony test infrastructure; a mock-only demonstration is not proof of working calls.
+- Do not mark call controls complete until end-to-end tests prove that each control changes the actual platform call state.
+- Test cutout and non-cutout layouts, RTL, TalkBack, large text, reduced motion, and at least one constrained-memory profile.
+
+## 9. Delivery sequence for Live Island
+
+1. Define the SystemUI state model and Telecom event contract.
+2. Build the compact and expanded KLAY island surfaces with original resources.
+3. Connect incoming and ongoing call states to Android Telecom.
+4. Add safe call controls and keyguard privacy handling.
+5. Add media/timer/navigation live activities only after call reliability is proven.
+6. Run telephony, accessibility, privacy, power, and low-memory regression tests.
