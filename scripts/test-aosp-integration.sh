@@ -16,6 +16,21 @@ FRAME_COUNT="$(unzip -Z1 "$BOOTANIMATION" | grep -c '^part0/')"
 test "$FRAME_COUNT" -eq 24
 test "$(unzip -p "$BOOTANIMATION" desc.txt | sed -n '1p')" = "480 960 24"
 
+ARM64_BOOTANIMATION="$TMP_DIR/device/klay/arm64/bootanimation/bootanimation.zip"
+test -s "$ARM64_BOOTANIMATION"
+unzip -t "$ARM64_BOOTANIMATION" >/dev/null
+test "$(unzip -p "$ARM64_BOOTANIMATION" desc.txt | sed -n '1p')" = "480 960 24"
+
+ARM64_PRODUCT_DIR="$TMP_DIR/device/klay/arm64"
+test -s "$ARM64_PRODUCT_DIR/AndroidProducts.mk"
+test -s "$ARM64_PRODUCT_DIR/klay_arm64.mk"
+grep -q 'klay_arm64-userdebug' "$ARM64_PRODUCT_DIR/AndroidProducts.mk"
+grep -q 'inherit-product, $(SRC_TARGET_DIR)/product/aosp_arm64.mk' "$ARM64_PRODUCT_DIR/klay_arm64.mk"
+grep -q 'product/gsi_release.mk' "$ARM64_PRODUCT_DIR/klay_arm64.mk"
+grep -q 'PRODUCT_BRAND := KLAY' "$ARM64_PRODUCT_DIR/klay_arm64.mk"
+grep -q 'PRODUCT_DEVICE := generic_arm64' "$ARM64_PRODUCT_DIR/klay_arm64.mk"
+grep -q 'generic ARM64 GSI' "$ROOT_DIR/scripts/build-aosp.sh"
+
 WALLPAPER="$TMP_DIR/device/klay/emulator/overlay/frameworks/base/core/res/res/drawable-nodpi/default_wallpaper.png"
 test -s "$WALLPAPER"
 file "$WALLPAPER" | grep -q "PNG image data, 1080 x 2400"
@@ -110,4 +125,4 @@ assert "screenrecord" in tiles and "location" in tiles and "hotspot" in tiles, t
 
 PY
 
-echo "KLAY native framework, SystemUI, Keyguard, Quick Settings, Launcher3, Settings, wallpaper, and boot animation integration tests passed."
+echo "KLAY emulator and ARM64 GSI product integration, overlays, wallpaper, and boot animation tests passed."

@@ -26,7 +26,7 @@ KLAY OS is built as an AOSP product. The system image—not a separately install
 
 ## AOSP build bootstrap
 
-The repository includes scripts to initialize upstream AOSP, integrate the KLAY product into that source tree, and build the registered KLAY-branded x86_64 emulator product:
+The repository includes scripts to initialize upstream AOSP, integrate the KLAY products into that source tree, and build either the generic ARM64 GSI system-image baseline or the x86_64 development emulator:
 
 ```bash
 bash scripts/bootstrap-aosp.sh
@@ -35,7 +35,19 @@ bash scripts/build-aosp.sh
 
 The bootstrap pins the initial source baseline to `android-15.0.0_r1` by default. Override it with `KLAY_AOSP_TAG` if the project baseline is intentionally changed. Set `KLAY_AOSP_DIR` to place the large AOSP checkout outside this repository.
 
-The `klay_x86_64-userdebug` product inherits the upstream AOSP x86_64 emulator configuration and applies KLAY product identity. This emulator target is a development baseline only. It is **not** an image for an arbitrary physical phone and does not prove hardware support.
+The default `klay_arm64-userdebug` product inherits AOSP's ARM64 generic system-image configuration and GSI release policy, then applies KLAY identity and the current KLAY resource overlays. It is a **generic ARM64 GSI system image**, not complete phone firmware and not a universal flashable ROM. It can only be considered for devices that meet the matching GSI requirements; each phone still needs compatible boot/vendor firmware, kernel, partition layout, and device validation.
+
+The `klay_x86_64-userdebug` product remains available as a separate development emulator target. Select it with:
+
+```bash
+KLAY_BUILD_TARGET=klay_x86_64-userdebug bash scripts/build-aosp.sh
+```
+
+To build the ARM64 GSI baseline explicitly:
+
+```bash
+KLAY_BUILD_TARGET=klay_arm64-userdebug bash scripts/build-aosp.sh
+```
 
 ## Repository map
 
@@ -50,6 +62,6 @@ The `klay_x86_64-userdebug` product inherits the upstream AOSP x86_64 emulator c
 
 ## Important
 
-The repository does not yet contain a completed KLAY OS ROM or a flashable physical-phone build. Real phone builds require matching device trees, kernel sources, vendor blobs, product configurations, and target-device testing. Do not flash experimental images onto a daily-use phone.
+The repository does not yet contain a completed KLAY OS ROM or a validated physical-phone build. The ARM64 GSI product definition is an initial system-image target only; it has not yet been built or boot-tested. Real device releases require matching device trees, kernel sources, vendor blobs, product configurations, and target-device testing. Do not flash experimental images onto a daily-use phone.
 
 Google Play is not included automatically with AOSP. Google Mobile Services distribution requires Google's separate compatibility and licensing process.

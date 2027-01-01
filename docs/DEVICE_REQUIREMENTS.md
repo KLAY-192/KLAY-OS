@@ -47,4 +47,4 @@ Each exact model/variant must be labeled as one of:
 
 ## Current status
 
-**No phone model is validated yet.** The project has no device-specific product makefiles, kernel configuration, vendor blobs, or flashable images. Broad support is the architectural target, not a claim of current compatibility.
+**No phone model is validated yet.** The project now has a generic ARM64 GSI product definition, but it has not been built or boot-tested. A GSI is a system-image starting point for devices meeting the relevant Treble requirements; it does not supply a phone's matching boot image, kernel, vendor implementation, firmware, or partition layout. The project still has no device-specific product makefiles, kernel configuration, vendor blobs, or flashable phone package. Broad support is the architectural target, not a claim of current compatibility.
