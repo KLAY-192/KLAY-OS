@@ -1,6 +1,6 @@
-# KLAY OS Interface System — Native AOSP Specification
+# NOIR OS Interface System — Native AOSP Specification
 
-This document is the implementation contract for the first KLAY OS interface pass. It describes the intended native Android experience; it is not a claim that every screen or interaction has already been implemented.
+This document is the implementation contract for the first NOIR OS interface pass. It describes the intended native Android experience; it is not a claim that every screen or interaction has already been implemented.
 
 ## 1. Visual language
 
@@ -69,9 +69,9 @@ This document is the implementation contract for the first KLAY OS interface pas
 5. Refine Settings while preserving upstream functionality.
 6. Run accessibility, RTL, privacy, and regression checks.
 
-## 8. KLAY Live Island and call experience
+## 8. NOIR Live Island and call experience
 
-The KLAY Live Island is a native SystemUI feature inspired by the interaction model of modern live-activity islands. It must use original KLAY artwork, shapes, and motion rather than Apple's proprietary assets or a pixel-for-pixel reproduction.
+The NOIR Live Island is a native SystemUI feature inspired by the interaction model of modern live-activity islands. It must use original NOIR artwork, shapes, and motion rather than Apple's proprietary assets or a pixel-for-pixel reproduction.
 
 ### Placement and states
 - Anchor the island to the display's actual cutout/inset geometry. On devices without a cutout, use a centered top status-area anchor with safe spacing; never reserve a fake hardware cutout.
@@ -106,7 +106,7 @@ The KLAY Live Island is a native SystemUI feature inspired by the interaction mo
 ## 9. Delivery sequence for Live Island
 
 1. Define the SystemUI state model and Telecom event contract.
-2. Build the compact and expanded KLAY island surfaces with original resources.
+2. Build the compact and expanded NOIR island surfaces with original resources.
 3. Connect incoming and ongoing call states to Android Telecom.
 4. Add safe call controls and keyguard privacy handling.
 5. Add media/timer/navigation live activities only after call reliability is proven.

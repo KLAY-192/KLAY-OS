@@ -1,14 +1,14 @@
-# KLAY OS — Product Vision
+# NOIR OS — Product Vision
 
 ## Identity
 
-KLAY OS should feel calm, precise, premium, lightweight, and unmistakably its own. The interface is monochrome by default: near-black surfaces, crisp white typography, and restrained grey hierarchy.
+NOIR OS should feel calm, precise, premium, lightweight, and unmistakably its own. The interface is monochrome by default: near-black surfaces, crisp white typography, and restrained grey hierarchy.
 
 ## Multi-device principle
 
-Broad Android-device support is a first-class architectural requirement from the beginning, not a later expansion phase. KLAY OS will maintain:
+Broad Android-device support is a first-class architectural requirement from the beginning, not a later expansion phase. NOIR OS will maintain:
 
-- **Shared platform layer:** common AOSP base, KLAY framework customizations, system applications, visual language, and update policy.
+- **Shared platform layer:** common AOSP base, NOIR framework customizations, system applications, visual language, and update policy.
 - **Hardware adaptation layer:** device-specific kernel, hardware abstraction implementations, vendor components, partition configuration, and boot integration.
 - **Device profiles:** explicit model/variant metadata and build targets, with compatibility status tracked per device.
 - **Common validation suite:** repeatable checks for boot, telephony, connectivity, camera, audio, sensors, power, security, and OTA behavior.
@@ -48,7 +48,7 @@ A single universal image for every Android phone is not technically realistic. T
 - Do not imitate Apple's exact layouts, icons, names, or proprietary visual assets.
 - Do not replace Android security prompts with misleading custom prompts.
 - Keep the system usable in both dark and light modes; monochrome does not mean low contrast.
-- Treat the design references as direction only. All KLAY assets must be original.
+- Treat the design references as direction only. All NOIR assets must be original.
 
 ## Initial design tokens
 
